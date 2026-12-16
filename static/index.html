@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ТундраТех — Расчёт стоимости заказа</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<header class="header">
+    <div class="header-container">
+
+        <a href="/" class="logo">
+            <span class="logo-icon">🚛</span>
+            <span class="logo-text">
+                <strong>ТундраТех</strong>
+                <small>СПЕЦТЕХНИКА ДЛЯ НЕФТЕГАЗА</small>
+            </span>
+        </a>
+
+        <nav class="navigation">
+            <a href="#">Главная</a>
+            <a href="#">О компании</a>
+            <a href="#">Каталог</a>
+            <a href="#">Услуги</a>
+            <a href="#">Новости</a>
+            <a href="#">Контакты</a>
+        </nav>
+
+        <a href="#order" class="header-button">
+            Оставить заявку
+        </a>
+
+    </div>
+</header>
+
+
+<main class="container">
+
+    <div class="breadcrumbs">
+        <a href="#">Главная</a>
+        <span>›</span>
+        <span>Расчёт стоимости заказа</span>
+    </div>
+
+
+    <section class="page-heading">
+        <div>
+            <h1>Расчёт стоимости заказа</h1>
+            <p>
+                Подберите транспортную технику для нефтяных
+                месторождений и рассчитайте стоимость заказа.
+            </p>
+        </div>
+    </section>
+
+
+    <section class="calculator-layout">
+
+        <!-- КАТАЛОГ -->
+
+        <div class="catalog-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Каталог техники</h2>
+                    <p id="equipment-count">Загрузка каталога...</p>
+                </div>
+            </div>
+
+            <div class="catalog-controls">
+
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input
+                        type="text"
+                        id="search-input"
+                        placeholder="Поиск по каталогу"
+                    >
+                </div>
+
+                <select id="category-filter">
+                    <option value="">Все категории</option>
+                </select>
+
+            </div>
+
+            <div class="equipment-grid" id="equipment-list">
+                <p class="loading">Загрузка оборудования...</p>
+            </div>
+
+            <p class="empty-message" id="empty-message" hidden>
+                По вашему запросу ничего не найдено.
+            </p>
+
+        </div>
+
+
+        <!-- БЛОК ЗАКАЗА -->
+
+        <aside class="order-section" id="order">
+
+            <div class="order-heading">
+                <h2>Ваш заказ</h2>
+                <span class="order-counter" id="cart-count">0</span>
+            </div>
+
+            <div id="cart-items" class="cart-items">
+                <p class="empty-cart">
+                    Вы пока не добавили технику в заказ.
+                </p>
+            </div>
+
+            <div class="order-total">
+                <span>Общая стоимость</span>
+                <strong id="total-price">0 ₽</strong>
+            </div>
+
+            <button class="button button-primary" id="calculate-button">
+                Рассчитать стоимость
+            </button>
+
+            <button class="button button-secondary" id="clear-button">
+                Очистить заказ
+            </button>
+
+            <p class="calculation-message" id="calculation-message"></p>
+
+            <div class="customer-form">
+                <h3>Информация о заказчике</h3>
+
+                <label for="customer-name">ФИО</label>
+                <input
+                    type="text"
+                    id="customer-name"
+                    placeholder="Введите ФИО"
+                    required
+                >
+
+                <label for="customer-company">Организация</label>
+                <input
+                    type="text"
+                    id="customer-company"
+                    placeholder="Название организации"
+                    required
+                >
+
+                <label for="customer-phone">Телефон</label>
+                <input
+                    type="tel"
+                    id="customer-phone"
+                    placeholder="+7 (___) ___-__-__"
+                    required
+                >
+
+                <label for="customer-email">Электронная почта</label>
+                <input
+                    type="email"
+                    id="customer-email"
+                    placeholder="example@mail.ru"
+                    required
+                >
+            </div>
+
+            <button class="button button-primary" id="pdf-button" disabled>
+                Сохранить расчёт в PDF
+            </button>
+
+            <p class="disclaimer">
+                Расчёт является предварительным и не является
+                подтверждением оформления заказа.
+            </p>
+
+        </aside>
+
+    </section>
+
+</main>
+
+
+<!-- ОКНО ПОДРОБНОЙ ИНФОРМАЦИИ -->
+
+<dialog id="equipment-dialog" class="equipment-dialog">
+    <div class="dialog-content">
+        <button class="dialog-close" id="dialog-close">×</button>
+        <div id="dialog-body"></div>
+    </div>
+</dialog>
+
+
+<footer class="footer">
+    <p>© 2026 ТундраТех. Все права защищены.</p>
+</footer>
+
+
+<script src="/static/script.js"></script>
+
+</body>
+</html>
