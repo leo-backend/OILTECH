@@ -69,7 +69,13 @@ OILTECH/
 │   │   ├── home.jpg
 │   │   ├── catalog.jpg
 │   │   └── calculator.jpg
-│   └── OILTECH_UML.mdj
+│   ├── ActivityDiagram1.png
+│   ├── ClassDiagram1.png
+│   ├── SequenceDiagram1.png
+│   ├── SequenceDiagram2.png
+│   ├── UseCaseDiagram1.png
+│   ├── OILTECH_UML.mdj
+│   └── Файл_с_требованиями.txt
 ├── .gitignore
 ├── README.md
 └── requirements.txt
@@ -138,10 +144,16 @@ http://127.0.0.1:8000/
 
 http://127.0.0.1:8000/docs
 
-## UML-диаграммы
+## UML-диаграммы и документация
 
-В директории `docs/` находится проект StarUML `OILTECH_UML.mdj`, содержащий следующие диаграммы:
+В директории `docs/` размещены UML-диаграммы, разработанные в рамках предыдущей учебной практики по проекту OILTECH:
 
-- Component Diagram — архитектура приложения.
-- Activity Diagram — процесс расчёта стоимости заказа.
-- Sequence Diagram — взаимодействие компонентов системы.
+- Activity Diagram — диаграмма деятельности.
+- Class Diagram — диаграмма классов.
+- Sequence Diagram 1 — первая диаграмма последовательности.
+- Sequence Diagram 2 — вторая диаграмма последовательности.
+- Use Case Diagram — диаграмма вариантов использования.
+
+Файл `OILTECH_UML.mdj` содержит проект StarUML.
+
+Также в директории находится текстовый документ с требованиями к разрабатываемому приложению.
